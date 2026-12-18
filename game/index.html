@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moonlit Tide Duels — a card battler under a paper moon</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="sky" aria-hidden="true">
+  <div class="moon"></div>
+  <div class="stars"></div>
+  <svg class="waves" viewBox="0 0 1440 220" preserveAspectRatio="none">
+    <path class="wave wave-back" d="M0,120 C240,70 480,170 720,120 C960,70 1200,170 1440,120 L1440,220 L0,220 Z"></path>
+    <path class="wave wave-front" d="M0,160 C240,115 480,205 720,160 C960,115 1200,205 1440,160 L1440,220 L0,220 Z"></path>
+  </svg>
+</div>
+
+<main id="app">
+  <header id="topbar">
+    <div class="brand">
+      <span class="brand-moon">☾</span>
+      <div>
+        <h1>Moonlit Tide Duels</h1>
+        <p>Outwit the Tide Warden, one moonlit hand at a time.</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button id="help-btn" class="ghost-btn" type="button">? How to play</button>
+      <button id="sound-btn" class="ghost-btn" type="button">♪ Sound on</button>
+      <button id="restart-btn" class="ghost-btn" type="button">↺ New duel</button>
+    </div>
+  </header>
+
+  <section id="table" aria-label="Duel table">
+    <div class="side side-foe">
+      <div class="hero" id="foe-hero"></div>
+      <div class="lanes" id="foe-lanes"></div>
+      <div class="hand hand-foe" id="foe-hand" aria-label="Opponent hand"></div>
+    </div>
+
+    <div id="middle">
+      <div class="middle-text">
+        <div id="banner">Your move</div>
+        <div id="log" aria-live="polite"></div>
+      </div>
+      <div class="middle-actions">
+        <div id="energy" title="Moonlight: spent to play cards, refills and grows each round"></div>
+        <button id="end-turn" type="button">End turn ⏎</button>
+      </div>
+    </div>
+
+    <div class="side side-you">
+      <div class="lanes" id="you-lanes"></div>
+      <div class="hero" id="you-hero"></div>
+      <div class="hand hand-you" id="you-hand" aria-label="Your hand"></div>
+    </div>
+  </section>
+
+  <footer id="hint">Click a card, then a glowing lane. Keys: 1–6 pick a card · Q W E choose a lane · Enter ends the turn · R restarts · M mutes.</footer>
+</main>
+
+<div id="overlay" hidden>
+  <div id="overlay-card"></div>
+</div>
+<div id="floaters" aria-hidden="true"></div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
